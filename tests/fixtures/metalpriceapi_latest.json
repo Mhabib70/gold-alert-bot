@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "base": "USD",
+  "date": "2025-12-17",
+  "timestamp": 1765965600,
+  "rates": {
+    "XAU": 0.000279236
+  },
+  "unit": "per ounce"
+}

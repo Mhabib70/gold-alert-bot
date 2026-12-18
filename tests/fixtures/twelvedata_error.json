@@ -1,0 +1,5 @@
+{
+  "code": 429,
+  "message": "API limit reached. Please try again later.",
+  "status": "error"
+}

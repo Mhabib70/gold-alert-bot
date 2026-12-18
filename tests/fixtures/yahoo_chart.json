@@ -1,0 +1,28 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "USD",
+          "symbol": "XAUUSD=X",
+          "exchangeName": "CCY",
+          "instrumentType": "CURRENCY",
+          "regularMarketPrice": 3581.2,
+          "fiftyTwoWeekHigh": 3700.0,
+          "fiftyTwoWeekLow": 3000.0,
+          "regularMarketDayHigh": 3585.0,
+          "regularMarketDayLow": 3578.0,
+          "regularMarketVolume": 0,
+          "longName": "Gold Spot",
+          "shortName": "XAU/USD",
+          "chartPreviousClose": 3579.9,
+          "previousClose": 3579.9,
+          "regularMarketTime": 1765965600,
+          "bid": 3581.1,
+          "ask": 3581.3
+        }
+      }
+    ],
+    "error": null
+  }
+}

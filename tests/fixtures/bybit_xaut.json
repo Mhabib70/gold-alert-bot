@@ -1,0 +1,21 @@
+{
+  "retCode": 0,
+  "retMsg": "OK",
+  "result": {
+    "category": "spot",
+    "list": [
+      {
+        "symbol": "XAUTUSDT",
+        "bid1Price": "3657.5",
+        "bid1Size": "0.899",
+        "ask1Price": "3657.51",
+        "ask1Size": "0.39733",
+        "lastPrice": "3657.81",
+        "prevPrice24h": "3662.92",
+        "price24hPcnt": "-0.0014"
+      }
+    ]
+  },
+  "retExtInfo": {},
+  "time": 1765965600000
+}

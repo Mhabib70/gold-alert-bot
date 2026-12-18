@@ -1,0 +1,30 @@
+services:
+  gold-alert-bot:
+    build: .
+    image: gold-alert-bot:latest
+    container_name: gold-alert-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # مسیر دیتابیس داخل کانتینر (روی volume ماندگار است)
+      DATABASE_URL: sqlite:////app/data/app.db
+      # برای فعال کردن پنل وب این دو مقدار را در .env تنظیم کنید:
+      # WEB_PANEL_ENABLED=true
+      # WEB_ADMIN_TOKEN=یک-توکن-طولانی-تصادفی
+    volumes:
+      - ./data:/app/data
+    # اگر پنل وب را فعال کردید، این پورت را باز کنید (پیش‌فرض فقط روی loopback)
+    # و برای دسترسی بیرونی پشت Reverse Proxy با HTTPS قرار دهید.
+    ports:
+      - "127.0.0.1:8080:8080"
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# نکته: برای فعال کردن پنل وب نیازی به سرویس جداگانه نیست؛ همان سرویس بالا با
+# WEB_PANEL_ENABLED=true پنل را روی پورت WEB_PANEL_PORT (پیش‌فرض 8080) سرو می‌کند.
+# در حالت polling اگر پنل غیرفعال باشد هیچ پورتی باز نمی‌شود.

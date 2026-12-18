@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gold-alert-bot"
+version = "1.0.0"
+description = "Bale Messenger bot for XAUUSD price alerts (informational only, not financial advice)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.29,<1.0",
+    "SQLAlchemy>=2.0,<2.2",
+    "alembic>=1.13,<2.0",
+    "APScheduler>=3.10,<4.0",
+    "httpx>=0.27,<1.0",
+    "pydantic-settings>=2.2,<3.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/interfaces/web/*", "app/main.py", "migrations/*"]
+
+[tool.coverage.report]
+show_missing = true
