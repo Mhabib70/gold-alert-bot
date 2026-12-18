@@ -50,13 +50,18 @@ class FakeClock:
 
     def __init__(self, start: datetime | None = None) -> None:
         self.now = start or datetime(2026, 12, 17, 10, 0, 0, tzinfo=timezone.utc)
+        self.mono = 1000.0
 
     def __call__(self) -> datetime:
         return self.now
 
     def advance(self, seconds: float) -> datetime:
         self.now = self.now + timedelta(seconds=seconds)
+        self.mono += seconds
         return self.now
+
+    def monotonic(self) -> float:
+        return self.mono
 
 
 class FakeSource:
@@ -214,7 +219,9 @@ def build_test_container(tmp_path, *, sources: dict, bale=None, clock=None, env_
     env = make_env(tmp_path, **(env_overrides or {}))
     clock = clock or FakeClock()
     bale = bale or FakeBaleClient()
-    container = build_container(env, bale=bale, sources=sources, clock=clock, sleeper=lambda _s: None)
+    container = build_container(
+        env, bale=bale, sources=sources, clock=clock, monotonic=clock.monotonic, sleeper=lambda _s: None
+    )
     if create_tables:
         Base.metadata.create_all(container.engine)
     return container

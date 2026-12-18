@@ -51,6 +51,7 @@ def build_container(
     bale: BaleClient | None = None,
     sources: dict[str, PriceSource] | None = None,
     clock=utcnow,
+    monotonic=None,
     sleeper=None,
 ) -> Container:
     """Wire everything together. Tests may inject fake Bale client / price sources."""
@@ -97,6 +98,7 @@ def build_container(
         env=env,
         conversation_timeout_sec=env.conversation_timeout_sec,
         clock=clock,
+        monotonic=monotonic,
         notifier=notifier,
     )
     return Container(
